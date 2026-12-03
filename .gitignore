@@ -3,3 +3,6 @@ set-perms.sh
 scripts/
 backup.sql.gz
 backup.sql.gz
+web/sites/default/files/css/
+web/sites/default/files/js/
+web/sites/default/files/php/
