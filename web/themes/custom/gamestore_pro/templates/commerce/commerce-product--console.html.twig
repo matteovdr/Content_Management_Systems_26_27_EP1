@@ -1,0 +1,31 @@
+{% set attributes = attributes.addClass('gs-product') %}
+<article{{ attributes }}>
+  <div class="gs-product__top">
+    <div class="gs-product__cover">{{ product.field_cover }}</div>
+    <div class="gs-product__buy">
+      <div class="gs-product__badge">{{ product.field_productcategorie }}</div>
+      <h1 class="gs-product__title">{{ product_entity.label }}</h1>
+      {{ product.variations }}
+    </div>
+  </div>
+
+  <div class="gs-product__details">
+    <section class="gs-product__section">
+      <h2>Over deze console</h2>
+      {% if product.body|render|trim is not empty %}
+        {{ product.body }}
+      {% else %}
+        <p class="gs-muted">Nog geen beschrijving beschikbaar.</p>
+      {% endif %}
+    </section>
+
+    <section class="gs-product__section">
+      <h2>Specificaties</h2>
+      <dl class="gs-specs">
+        <dt>Merk</dt><dd>{{ product.field_merk }}</dd>
+        <dt>Platform</dt><dd>{{ product.field_platform }}</dd>
+        <dt>Opslag</dt><dd>{{ product.field_opslagcapaciteit }}</dd>
+      </dl>
+    </section>
+  </div>
+</article>

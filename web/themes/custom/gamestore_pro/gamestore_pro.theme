@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * Implements hook_preprocess_commerce_product().
+ *
+ * Zet het trailer-linkveld om naar een YouTube-embed-URL.
+ */
+function gamestore_pro_preprocess_commerce_product(array &$variables) {
+  $variables['trailer_embed'] = NULL;
+  $product = $variables['product_entity'] ?? NULL;
+  if ($product && $product->hasField('field_trailer') && !$product->get('field_trailer')->isEmpty()) {
+    $uri = (string) $product->get('field_trailer')->first()->uri;
+    if (preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})~', $uri, $m)) {
+      $variables['trailer_embed'] = 'https://www.youtube-nocookie.com/embed/' . $m[1];
+    }
+  }
+}
