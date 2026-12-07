@@ -1,0 +1,12 @@
+uuid: 57c19d54-f99a-494e-93f8-ea807591b3c1
+langcode: en
+status: true
+dependencies: {  }
+id: contactformulier
+label: Contactformulier
+recipients:
+  - matteo.vandroogenbroeck@student.hogent.be
+reply: ''
+weight: 0
+message: 'Bedankt voor je bericht! We hebben het goed ontvangen en antwoorden binnen één werkdag op het e-mailadres dat je hebt opgegeven. Tot snel bij Game Store!'
+redirect: ''
