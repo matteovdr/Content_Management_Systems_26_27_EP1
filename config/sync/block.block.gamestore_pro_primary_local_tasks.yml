@@ -1,0 +1,22 @@
+uuid: 135556e3-709a-4c9e-97dc-5b99fd6a4812
+langcode: en
+status: true
+dependencies:
+  theme:
+    - gamestore_pro
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: gamestore_pro_primary_local_tasks
+theme: gamestore_pro
+region: highlighted
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

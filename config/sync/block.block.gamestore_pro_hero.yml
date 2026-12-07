@@ -1,0 +1,28 @@
+uuid: 04661edf-c494-4a8c-b5ab-63c0a15be45b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:f03e3863-39ea-4b8a-90f1-86447be0e798'
+  module:
+    - block_content
+    - system
+  theme:
+    - gamestore_pro
+id: gamestore_pro_hero
+theme: gamestore_pro
+region: content
+weight: -7
+provider: null
+plugin: 'block_content:f03e3863-39ea-4b8a-90f1-86447be0e798'
+settings:
+  id: 'block_content:f03e3863-39ea-4b8a-90f1-86447be0e798'
+  label: Hero
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

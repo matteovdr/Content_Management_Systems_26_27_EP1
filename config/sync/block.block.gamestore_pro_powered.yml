@@ -1,0 +1,22 @@
+uuid: e3ea4ee7-4d00-4164-ba01-3659f732eb65
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - gamestore_pro
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: gamestore_pro_powered
+theme: gamestore_pro
+region: footer
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

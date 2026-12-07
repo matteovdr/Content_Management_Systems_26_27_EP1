@@ -3,7 +3,7 @@
         'name' => 'drupal/recommended-project',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '458710779f719ddf2a3e8f0bbfe69bb360d61342',
+        'reference' => 'd82889796f2728ce74647ab56216db8c2321087c',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -415,6 +415,15 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'drupal/facets' => array(
+            'pretty_version' => '3.0.7',
+            'version' => '3.0.7.0',
+            'reference' => '3.0.7',
+            'type' => 'drupal-module',
+            'install_path' => __DIR__ . '/../../web/modules/contrib/facets',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'drupal/inline_entity_form' => array(
             'pretty_version' => '3.0.0',
             'version' => '3.0.0.0',
@@ -454,7 +463,7 @@
         'drupal/recommended-project' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '458710779f719ddf2a3e8f0bbfe69bb360d61342',
+            'reference' => 'd82889796f2728ce74647ab56216db8c2321087c',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -465,6 +474,15 @@
             'replaced' => array(
                 0 => '*',
             ),
+        ),
+        'drupal/search_api' => array(
+            'pretty_version' => '1.43.0',
+            'version' => '1.43.0.0',
+            'reference' => '8.x-1.43',
+            'type' => 'drupal-module',
+            'install_path' => __DIR__ . '/../../web/modules/contrib/search_api',
+            'aliases' => array(),
+            'dev_requirement' => false,
         ),
         'drupal/settings_tray' => array(
             'dev_requirement' => false,

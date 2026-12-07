@@ -1,6 +1,6 @@
 uuid: 15c7549c-9cdc-46ad-8244-15c7fee05259
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - field.storage.commerce_product.field_cover

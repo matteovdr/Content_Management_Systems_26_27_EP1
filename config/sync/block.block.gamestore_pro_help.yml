@@ -1,0 +1,22 @@
+uuid: b0c9a199-c623-447b-880e-30126063d821
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - gamestore_pro
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: gamestore_pro_help
+theme: gamestore_pro
+region: help
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }
