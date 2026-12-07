@@ -1,0 +1,19 @@
+uuid: 77246036-44a9-451c-a760-2acb462b205d
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_payment_example
+id: sandbox_kaartbetaling
+label: 'Sandbox kaartbetaling'
+weight: null
+plugin: example_onsite
+configuration:
+  display_label: Example
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  api_key: test123
+conditions: {  }
+conditionOperator: AND

@@ -1,0 +1,6 @@
+services:
+  gamestore_checkout.payment_failure_subscriber:
+    class: Drupal\gamestore_checkout\EventSubscriber\PaymentFailureSubscriber
+    arguments: ['@messenger', '@logger.channel.commerce_payment', '@current_route_match']
+    tags:
+      - { name: event_subscriber }
