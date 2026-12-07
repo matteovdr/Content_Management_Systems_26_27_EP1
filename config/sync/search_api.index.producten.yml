@@ -112,6 +112,11 @@ processor_settings:
   custom_value: {  }
   entity_status: {  }
   entity_type: {  }
+  hierarchy:
+    weights:
+      preprocess_index: -45
+    fields:
+      field_productcategorie: taxonomy_term-parent
   html_filter:
     weights:
       preprocess_index: -15
