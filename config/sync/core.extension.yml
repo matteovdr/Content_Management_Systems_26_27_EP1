@@ -16,6 +16,7 @@ module:
   commerce_number_pattern: 0
   commerce_order: 0
   commerce_payment: 0
+  commerce_payment_example: 0
   commerce_price: 0
   commerce_product: 0
   commerce_store: 0
@@ -32,6 +33,7 @@ module:
   field_ui: 0
   file: 0
   filter: 0
+  gamestore_checkout: 0
   gamestore_wishlist: 0
   help: 0
   image: 0

@@ -1,0 +1,7 @@
+name: 'Gamestore Checkout'
+type: module
+description: 'Annuleert de order wanneer een betaling mislukt.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - commerce_payment:commerce_payment
