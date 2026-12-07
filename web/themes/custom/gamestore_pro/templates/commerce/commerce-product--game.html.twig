@@ -1,0 +1,43 @@
+{% set attributes = attributes.addClass('gs-product') %}
+<article{{ attributes }}>
+  <div class="gs-product__top">
+    <div class="gs-product__cover">{{ product.field_cover }}</div>
+    <div class="gs-product__buy">
+      <div class="gs-product__badge">{{ product.field_productcategorie }}</div>
+      <h1 class="gs-product__title">{{ product_entity.label }}</h1>
+      {{ product.variations }}
+    </div>
+  </div>
+
+  <div class="gs-product__details">
+    <section class="gs-product__section">
+      <h2>Over deze game</h2>
+      {% if product.body|render|trim is not empty %}
+        {{ product.body }}
+      {% else %}
+        <p class="gs-muted">Nog geen beschrijving beschikbaar.</p>
+      {% endif %}
+    </section>
+
+    <section class="gs-product__section">
+      <h2>Specificaties</h2>
+      <dl class="gs-specs">
+        <dt>Genre</dt><dd>{{ product.field_genre }}</dd>
+        <dt>Uitgever</dt><dd>{{ product.field_uitgever }}</dd>
+        <dt>Platform</dt><dd>{{ product.field_platform }}</dd>
+        <dt>Release</dt><dd>{{ product.field_release_date }}</dd>
+        <dt>PEGI</dt><dd>{{ product.field_pegi }}</dd>
+        <dt>Multiplayer</dt><dd>{{ product.field_multiplayer }}</dd>
+      </dl>
+    </section>
+
+    {% if trailer_embed %}
+      <section class="gs-product__section gs-product__section--wide">
+        <h2>Trailer</h2>
+        <div class="gs-video">
+          <iframe src="{{ trailer_embed }}" title="Trailer {{ product_entity.label }}" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</article>
