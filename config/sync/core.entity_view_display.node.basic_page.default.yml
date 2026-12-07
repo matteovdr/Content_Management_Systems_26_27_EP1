@@ -6,23 +6,51 @@ dependencies:
     - field.field.node.basic_page.field_body
     - node.type.basic_page
   module:
-    - text
+    - layout_builder
+    - layout_discovery
     - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: true
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          123e024e-7fac-4c2b-9b50-6ffa59ba06a4:
+            uuid: 123e024e-7fac-4c2b-9b50-6ffa59ba06a4
+            region: content
+            configuration:
+              id: 'extra_field_block:node:basic_page:links'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 0
+            additional: {  }
+          116def63-87ed-42fd-81aa-bad39c54661f:
+            uuid: 116def63-87ed-42fd-81aa-bad39c54661f
+            region: content
+            configuration:
+              id: 'field_block:node:basic_page:field_body'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+        third_party_settings: {  }
 id: node.basic_page.default
 targetEntityType: node
 bundle: basic_page
 mode: default
-content:
-  field_body:
-    type: text_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 101
-    region: content
-  links:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 100
-    region: content
-hidden: {  }
+content: {  }
+hidden:
+  field_body: true
+  links: true
+  search_api_excerpt: true
