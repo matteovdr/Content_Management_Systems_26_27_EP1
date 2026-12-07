@@ -1,0 +1,29 @@
+uuid: e6d85366-5061-460a-809f-a29245b87966
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.platform
+  module:
+    - facets
+    - system
+  theme:
+    - gamestore_theme
+id: gamestore_theme_platform
+theme: gamestore_theme
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'facet_block:platform'
+settings:
+  id: 'facet_block:platform'
+  label: Platform
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: gamestore_theme_platform
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /producten

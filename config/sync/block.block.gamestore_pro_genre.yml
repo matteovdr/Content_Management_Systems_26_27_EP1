@@ -1,0 +1,29 @@
+uuid: 7d2365a5-4e24-42ec-8d2d-330b2a1c7f5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.genre
+  module:
+    - facets
+    - system
+  theme:
+    - gamestore_pro
+id: gamestore_pro_genre
+theme: gamestore_pro
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'facet_block:genre'
+settings:
+  id: 'facet_block:genre'
+  label: Genre
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: gamestore_pro_genre
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /producten
