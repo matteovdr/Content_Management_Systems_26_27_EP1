@@ -1,0 +1,22 @@
+uuid: 22907ca3-8fdf-48f6-9ee8-211bcfaaaaa1
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_cart
+  theme:
+    - gamestore_pro
+id: gamestore_pro_cart
+theme: gamestore_pro
+region: header
+weight: 0
+provider: null
+plugin: commerce_cart
+settings:
+  id: commerce_cart
+  label: Cart
+  label_display: visible
+  provider: commerce_cart
+  dropdown: true
+  show_if_empty: true
+visibility: {  }

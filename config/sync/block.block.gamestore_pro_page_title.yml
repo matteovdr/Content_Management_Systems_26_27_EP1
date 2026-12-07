@@ -1,0 +1,26 @@
+uuid: 7b9cd6a6-90d6-4f0b-b65a-839217060dbe
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - gamestore_pro
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: gamestore_pro_page_title
+theme: gamestore_pro
+region: content
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: ''

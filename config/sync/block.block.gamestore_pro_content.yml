@@ -1,0 +1,22 @@
+uuid: 326ff90f-9c84-45c2-84a7-60da90585703
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - gamestore_pro
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: gamestore_pro_content
+theme: gamestore_pro
+region: content
+weight: -4
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }
