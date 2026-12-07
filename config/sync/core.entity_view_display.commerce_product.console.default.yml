@@ -10,6 +10,7 @@ dependencies:
     - field.field.commerce_product.console.field_opslagcapaciteit
     - field.field.commerce_product.console.field_platform
     - field.field.commerce_product.console.field_productcategorie
+    - image.style.large
   module:
     - commerce_product
     - image
@@ -29,10 +30,10 @@ content:
     region: content
   field_cover:
     type: image
-    label: above
+    label: hidden
     settings:
       image_link: ''
-      image_style: ''
+      image_style: large
       image_loading:
         attribute: lazy
     third_party_settings: {  }
@@ -40,7 +41,7 @@ content:
     region: content
   field_merk:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
       link_rel: canonical
@@ -49,14 +50,14 @@ content:
     region: content
   field_opslagcapaciteit:
     type: list_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 22
     region: content
   field_platform:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings:
       link: true
     third_party_settings: {  }
@@ -64,7 +65,7 @@ content:
     region: content
   field_productcategorie:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings:
       link: true
     third_party_settings: {  }
@@ -89,5 +90,6 @@ content:
     region: content
 hidden:
   created: true
+  search_api_excerpt: true
   stores: true
   uid: true
