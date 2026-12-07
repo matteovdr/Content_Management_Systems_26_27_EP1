@@ -1,0 +1,29 @@
+uuid: a1d6bc3b-6e37-4678-93b2-0fafae1af78b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.productcategorie
+  module:
+    - facets
+    - system
+  theme:
+    - gamestore_theme
+id: gamestore_theme_productcategorie
+theme: gamestore_theme
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'facet_block:productcategorie'
+settings:
+  id: 'facet_block:productcategorie'
+  label: Productcategorie
+  label_display: visible
+  provider: facets
+  context_mapping: {  }
+  block_id: gamestore_theme_productcategorie
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /producten
