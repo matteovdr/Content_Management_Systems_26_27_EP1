@@ -102,6 +102,7 @@ class ComposerStaticInit9da5b648ef8f9502ce0e25c3d2e5ae9d
             'PhpTuf\\ComposerStager\\' => 22,
             'PhpParser\\' => 10,
             'Peast\\' => 6,
+            'Pantheon\\Integrations\\' => 22,
         ),
         'M' =>
         array (
@@ -373,6 +374,10 @@ class ComposerStaticInit9da5b648ef8f9502ce0e25c3d2e5ae9d
         'Peast\\' =>
         array (
             0 => __DIR__ . '/..' . '/mck89/peast/lib/Peast',
+        ),
+        'Pantheon\\Integrations\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/pantheon-systems/drupal-integrations/src',
         ),
         'Masterminds\\' =>
         array (

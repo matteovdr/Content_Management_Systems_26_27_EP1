@@ -3,7 +3,7 @@
         'name' => 'drupal/recommended-project',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'd82889796f2728ce74647ab56216db8c2321087c',
+        'reference' => '5747d14783116ae2214072ee16749dd297923539',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -463,7 +463,7 @@
         'drupal/recommended-project' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'd82889796f2728ce74647ab56216db8c2321087c',
+            'reference' => '5747d14783116ae2214072ee16749dd297923539',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -651,6 +651,15 @@
             'replaced' => array(
                 0 => '~2.0',
             ),
+        ),
+        'pantheon-systems/drupal-integrations' => array(
+            'pretty_version' => '11.2.0',
+            'version' => '11.2.0.0',
+            'reference' => 'fa9405e979ebe04c2580b3e96ce2b1e4dba9a39c',
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../pantheon-systems/drupal-integrations',
+            'aliases' => array(),
+            'dev_requirement' => false,
         ),
         'pear/archive_tar' => array(
             'pretty_version' => '1.6.1',
