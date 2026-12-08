@@ -1,8 +1,23 @@
 backups/
 set-perms.sh
-scripts/
-backup.sql.gz
 backup.sql.gz
 web/sites/default/files/css/
 web/sites/default/files/js/
 web/sites/default/files/php/
+
+# Composer-beheerd (Pantheon bouwt dit zelf)
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Uploads en lokale instellingen
+/web/sites/default/files/
+/web/sites/default/settings.local.php
+/web/sites/default/services.local.yml
+.ddev/db_snapshots/
+*.sql.gz
+files.tar.gz
+scripts/covers/
