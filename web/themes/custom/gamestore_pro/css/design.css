@@ -661,3 +661,22 @@ input[type="number"], input[type="password"], select, textarea {
   color: var(--gs-muted);
 }
 .gs-wishlist__empty .button { margin-top: 0.5rem; }
+
+.gs-account-switch { margin-top: 1.25rem; color: var(--gs-muted); }
+.gs-account-switch a { color: var(--gs-accent); text-decoration: underline; }
+
+.tabs a { border-radius: var(--gs-radius); color: var(--gs-text); padding: 0.4rem 1rem; }
+.tabs a:hover, .tabs a:focus { background: var(--gs-surface); color: var(--gs-accent); }
+.tabs a.is-active, .tabs a.is-active:hover { background: var(--gs-accent); color: #111; }
+
+.user-login-form .form-text, .user-login-form .form-email,
+.user-register-form .form-text, .user-register-form .form-email,
+.user-pass .form-text, .user-pass .form-email,
+.password-field, .password-confirm, .password-strength,
+.password-confirm-match, .password-confirm-message {
+  width: 100%;
+  max-width: 32rem;
+  box-sizing: border-box;
+}
+.password-strength__meter { background: var(--gs-border); border-radius: 4px; overflow: hidden; }
+.password-strength__title, .password-confirm-message { color: var(--gs-muted); font-size: 0.85rem; }

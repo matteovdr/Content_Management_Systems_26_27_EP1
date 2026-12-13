@@ -85,6 +85,12 @@ class DutchShopStrings extends StaticTranslation {
         'Password strength:' => 'Sterkte wachtwoord:',
         'Passwords match:' => 'Wachtwoorden komen overeen:',
         "Several special characters are allowed, including space, period (.), hyphen (-), apostrophe ('), underscore (_), and the @ sign." => "Spaties, punten (.), streepjes (-), apostrofs ('), underscores (_) en het @-teken zijn toegestaan.",
+
+        'Create new account' => 'Account aanmaken',
+        'Provide a password for the new account in both fields.' => 'Kies een wachtwoord en typ het twee keer.',
+        'The email address is not made public. It will only be used if you need to be contacted about your account or for opted-in notifications.' => 'Je e-mailadres wordt nergens getoond. We gebruiken het enkel voor berichten over je account en je bestellingen.',
+        'Registration successful. You are now logged in.' => 'Welkom! Je account is aangemaakt en je bent nu ingelogd.',
+        'Reset your password' => 'Wachtwoord vergeten',
       ],
       'Address label' => $address,
     ];

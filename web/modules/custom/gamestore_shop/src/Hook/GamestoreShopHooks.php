@@ -7,6 +7,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Url;
 
 class GamestoreShopHooks {
 
@@ -41,6 +42,42 @@ class GamestoreShopHooks {
         }
       }
     }
+  }
+
+  #[Hook('form_user_register_form_alter')]
+  public function userRegisterFormAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
+    if (\Drupal::currentUser()->hasPermission('administer users')) {
+      return;
+    }
+    foreach (['user_picture', 'contact'] as $key) {
+      if (isset($form[$key])) {
+        $form[$key]['#access'] = FALSE;
+      }
+    }
+    $form['gs_login_link'] = [
+      '#markup' => '<p class="gs-account-switch">' . $this->t('Heb je al een account? <a href=":url">Log hier in</a>.', [
+        ':url' => Url::fromRoute('user.login')->toString(),
+      ]) . '</p>',
+      '#weight' => 1000,
+    ];
+  }
+
+  #[Hook('form_user_login_form_alter')]
+  public function userLoginFormAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
+    $links = [];
+    if (\Drupal::config('user.settings')->get('register') !== 'admin_only') {
+      $links[] = $this->t('Nog geen account? <a href=":url">Maak er een aan</a>.', [
+        ':url' => Url::fromRoute('user.register')->toString(),
+      ]);
+    }
+    $links[] = $this->t('<a href=":url">Wachtwoord vergeten?</a>', [
+      ':url' => Url::fromRoute('user.pass')->toString(),
+    ]);
+    $form['gs_register_link'] = [
+      '#markup' => '<p class="gs-account-switch">' . implode('<br>', array_map('strval', $links)) . '</p>',
+      '#weight' => 1000,
+      '#cache' => ['tags' => ['config:user.settings']],
+    ];
   }
 
   #[Hook('preprocess_commerce_checkout_completion_message')]
