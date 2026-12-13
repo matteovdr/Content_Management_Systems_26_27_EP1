@@ -1,0 +1,31 @@
+uuid: 418f4f9e-30eb-4d87-bf90-df737f225557
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.nieuws
+  module:
+    - system
+    - views
+  theme:
+    - gamestore_pro
+_core:
+  default_config_hash: DDxDbDMYaFxLXHg4mT7WfYH-DLDM6HXSILPTGyupXSs
+id: gamestore_pro_views_block__nieuws_block_1
+theme: gamestore_pro
+region: content
+weight: -4
+provider: null
+plugin: 'views_block:nieuws-block_1'
+settings:
+  id: 'views_block:nieuws-block_1'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

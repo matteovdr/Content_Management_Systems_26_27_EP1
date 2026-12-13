@@ -10,6 +10,7 @@ dependencies:
     - commerce_payment
     - commerce_product
     - commerce_store
+    - contact
     - filter
     - gamestore_wishlist
     - profile
@@ -24,6 +25,7 @@ is_admin: false
 permissions:
   - 'access checkout'
   - 'access content'
+  - 'access site-wide contact form'
   - 'access user profiles'
   - 'cancel account'
   - 'create customer profile'

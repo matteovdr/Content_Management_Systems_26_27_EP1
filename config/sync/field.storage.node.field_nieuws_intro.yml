@@ -1,0 +1,21 @@
+uuid: 5f0cfee0-96ea-48e8-86bb-f0c31e243cb9
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: fhKPgFGdvWPIskIX4DQTzrfcApT2cwPOiaSjCbh6PKA
+id: node.field_nieuws_intro
+field_name: field_nieuws_intro
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -3,5 +3,5 @@ langcode: en
 status: true
 dependencies: {  }
 id: edition
-label: Edition
+label: Editie
 elementType: select

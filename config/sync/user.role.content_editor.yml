@@ -5,6 +5,7 @@ dependencies:
   config:
     - block_content.type.basic
     - node.type.basic_page
+    - node.type.nieuws
     - taxonomy.vocabulary.tags
   module:
     - block_content
@@ -34,16 +35,23 @@ permissions:
   - 'create and edit custom blocks'
   - 'create basic block content'
   - 'create basic_page content'
+  - 'create nieuws content'
   - 'create terms in tags'
   - 'create url aliases'
+  - 'delete any nieuws content'
   - 'delete own files'
+  - 'delete own nieuws content'
   - 'edit any basic block content'
   - 'edit any basic_page content'
+  - 'edit any nieuws content'
   - 'edit own basic_page content'
+  - 'edit own nieuws content'
   - 'edit terms in tags'
   - 'notify of path changes'
   - 'revert all revisions'
+  - 'revert nieuws revisions'
   - 'view all revisions'
+  - 'view nieuws revisions'
   - 'view own unpublished content'
   - 'view the administration theme'
   - 'view unpublished block content'

@@ -1,0 +1,27 @@
+uuid: 2b7db572-6cdb-46d4-bc19-b70da16fe600
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_nieuws_categorie
+    - node.type.nieuws
+    - taxonomy.vocabulary.productcategorie
+_core:
+  default_config_hash: 3rsxkGZlxaBUfb9BmUlkNabV8RTW_8kTHFhU9RxNSsY
+id: node.nieuws.field_nieuws_categorie
+field_name: field_nieuws_categorie
+entity_type: node
+bundle: nieuws
+label: 'Over categorie'
+description: 'Kies de productcategorieën waar dit bericht over gaat.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      productcategorie: productcategorie
+    auto_create: false
+field_type: entity_reference

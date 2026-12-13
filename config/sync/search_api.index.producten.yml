@@ -9,6 +9,7 @@ dependencies:
     - field.storage.commerce_product.field_pegi
     - field.storage.commerce_product.field_platform
     - field.storage.commerce_product.field_productcategorie
+    - field.storage.commerce_product.field_release_date
     - field.storage.commerce_product.field_uitgever
     - search_api.server.database_server
   module:
@@ -18,6 +19,17 @@ name: Producten
 description: ''
 read_only: false
 field_settings:
+  alle_termen:
+    label: 'Alle termen'
+    property_path: aggregated_field
+    type: integer
+    configuration:
+      type: union
+      fields:
+        - 'entity:commerce_product/field_genre'
+        - 'entity:commerce_product/field_platform'
+        - 'entity:commerce_product/field_productcategorie'
+        - 'entity:commerce_product/field_uitgever'
   body:
     label: Body
     datasource_id: 'entity:commerce_product'
@@ -66,6 +78,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.commerce_product.field_productcategorie
+  field_release_date:
+    label: 'Release date'
+    datasource_id: 'entity:commerce_product'
+    property_path: field_release_date
+    type: date
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_release_date
   field_uitgever:
     label: Uitgever
     datasource_id: 'entity:commerce_product'

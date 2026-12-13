@@ -3,5 +3,5 @@ langcode: en
 status: true
 dependencies: {  }
 id: color
-label: Color
+label: Kleur
 elementType: select

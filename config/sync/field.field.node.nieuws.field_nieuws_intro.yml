@@ -1,0 +1,21 @@
+uuid: 6c06d22f-0f95-4c29-841b-dfc6d36f0135
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_nieuws_intro
+    - node.type.nieuws
+_core:
+  default_config_hash: GfpGpNxG15UsQVV3iSLbLYXWpP7_ieIpqDMIJjEcKHQ
+id: node.nieuws.field_nieuws_intro
+field_name: field_nieuws_intro
+entity_type: node
+bundle: nieuws
+label: 'Korte inleiding'
+description: 'Eén of twee zinnen die in het overzicht en op de homepage verschijnen.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

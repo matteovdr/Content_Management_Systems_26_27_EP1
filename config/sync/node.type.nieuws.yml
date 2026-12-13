@@ -1,0 +1,13 @@
+uuid: aaedb9bf-42cb-4f1f-8f15-3ae3e576d536
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: ob-_99ZESl8rbOmJMx6M9XRUGI4Mv9_ZzDqbDMpfIRY
+name: Nieuws
+type: nieuws
+description: 'Nieuwsberichten van de winkel: nieuwe releases, acties en praktische info.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

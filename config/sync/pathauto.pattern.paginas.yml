@@ -1,0 +1,14 @@
+uuid: ba50fdb0-403c-4eed-8cc2-b7cdb456e7a0
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: paginas
+label: "Pagina's"
+type: 'canonical_entities:node'
+pattern: '/[node:title]'
+selection_criteria: {  }
+selection_logic: and
+weight: 0
+relationships: {  }

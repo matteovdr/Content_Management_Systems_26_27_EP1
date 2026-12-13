@@ -3,5 +3,5 @@ langcode: en
 status: true
 dependencies: {  }
 id: condition
-label: Condition
+label: Staat
 elementType: select

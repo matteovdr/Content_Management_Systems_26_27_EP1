@@ -22,6 +22,7 @@ module:
   commerce_store: 0
   config: 0
   contact: 0
+  contact_storage: 0
   contextual: 0
   datetime: 0
   dblog: 0
@@ -35,6 +36,8 @@ module:
   file: 0
   filter: 0
   gamestore_checkout: 0
+  gamestore_nieuws: 0
+  gamestore_shop: 0
   gamestore_wishlist: 0
   help: 0
   image: 0

@@ -1,0 +1,14 @@
+uuid: 1da5c031-4660-422f-b67a-ba9394e87eac
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomie
+label: Taxonomie
+type: 'canonical_entities:taxonomy_term'
+pattern: '/[term:vocabulary]/[term:name]'
+selection_criteria: {  }
+selection_logic: and
+weight: 0
+relationships: {  }

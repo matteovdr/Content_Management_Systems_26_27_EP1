@@ -1,0 +1,23 @@
+uuid: 2fd99a54-48d1-4635-a9b5-8a61c833c056
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:595857f0-8d06-4eda-8c22-6627f92d397c'
+  module:
+    - block_content
+  theme:
+    - gamestore_pro
+id: gamestore_pro_footer
+theme: gamestore_pro
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:595857f0-8d06-4eda-8c22-6627f92d397c'
+settings:
+  id: 'block_content:595857f0-8d06-4eda-8c22-6627f92d397c'
+  label: Footer
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

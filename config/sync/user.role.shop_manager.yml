@@ -5,6 +5,7 @@ dependencies:
   config:
     - block_content.type.basic
     - filter.format.full_html
+    - node.type.nieuws
     - taxonomy.vocabulary.genre
     - taxonomy.vocabulary.platform
     - taxonomy.vocabulary.productcategorie
@@ -62,6 +63,7 @@ permissions:
   - 'create default commerce_order'
   - 'create default commerce_product'
   - 'create game commerce_product'
+  - 'create nieuws content'
   - 'create terms in genre'
   - 'create terms in platform'
   - 'create terms in productcategorie'
@@ -83,6 +85,7 @@ permissions:
   - 'delete own default commerce_product'
   - 'delete own files'
   - 'delete own game commerce_product'
+  - 'delete own nieuws content'
   - 'delete term revisions in genre'
   - 'delete term revisions in platform'
   - 'delete term revisions in productcategorie'
@@ -94,6 +97,8 @@ permissions:
   - 'delete terms in tags'
   - 'delete terms in uitgever'
   - 'edit any basic block content'
+  - 'edit any nieuws content'
+  - 'edit own nieuws content'
   - 'edit terms in genre'
   - 'edit terms in platform'
   - 'edit terms in productcategorie'
