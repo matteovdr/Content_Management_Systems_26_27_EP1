@@ -125,6 +125,14 @@ class DutchShopStrings extends StaticTranslation {
         'Go to next page' => 'Ga naar de volgende pagina',
         'Go to last page' => 'Ga naar de laatste pagina',
 
+        'Your name' => 'Je naam',
+        'Your email address' => 'Je e-mailadres',
+        'Subject' => 'Onderwerp',
+        'Message' => 'Bericht',
+        'Send message' => 'Bericht versturen',
+        'Preview' => 'Voorbeeld',
+        'Send yourself a copy' => 'Stuur jezelf een kopie',
+
         'The specified passwords do not match.' => 'De twee wachtwoorden zijn niet gelijk.',
         'The username %value is already taken.' => 'De gebruikersnaam %value is al in gebruik.',
         'The email address %value is already taken.' => 'Het e-mailadres %value is al in gebruik.',
