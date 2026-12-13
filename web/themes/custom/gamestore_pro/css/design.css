@@ -446,6 +446,9 @@ input[type="number"], input[type="password"], select, textarea {
 
 .gs-product__price:empty { display: none; }
 
+.node--type-basic-page .field--name-body > .field__label,
+.node--type-basic-page .field--name-field-body > .field__label { display: none; }
+
 .messages a { color: inherit; font-weight: 700; text-decoration: underline; }
 
 
