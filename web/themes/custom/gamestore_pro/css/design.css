@@ -708,3 +708,17 @@ main a[href$="/contact/contactformulier"]:hover { background: var(--gs-accent-ho
   box-sizing: border-box;
 }
 .contact-form textarea { min-height: 12rem; }
+
+.view-nieuws .views-col { display: flex; flex-direction: column; }
+.view-nieuws .views-col img { aspect-ratio: 16 / 9; }
+.view-nieuws .views-field-created { order: 2; color: var(--gs-muted); font-size: 0.85rem; margin-top: 0.6rem; }
+.view-nieuws .views-field-title { order: 3; }
+.view-nieuws .views-field-field-nieuws-intro { order: 4; color: var(--gs-muted); margin-top: 0.3rem; }
+.view-nieuws .more-link a {
+  display: inline-block;
+  background: var(--gs-accent);
+  color: #111;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--gs-radius);
+}

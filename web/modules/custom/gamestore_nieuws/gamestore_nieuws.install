@@ -1,0 +1,28 @@
+<?php
+
+use Drupal\user\Entity\Role;
+
+function gamestore_nieuws_install(): void {
+  $rechten = [
+    'content_editor' => [
+      'create nieuws content',
+      'edit any nieuws content',
+      'edit own nieuws content',
+      'delete any nieuws content',
+      'delete own nieuws content',
+      'view nieuws revisions',
+      'revert nieuws revisions',
+    ],
+    'shop_manager' => [
+      'create nieuws content',
+      'edit any nieuws content',
+      'edit own nieuws content',
+      'delete own nieuws content',
+    ],
+  ];
+  foreach ($rechten as $rol => $permissies) {
+    if (Role::load($rol)) {
+      user_role_grant_permissions($rol, $permissies);
+    }
+  }
+}

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_nieuws_intro
+    - node.type.nieuws
+id: node.nieuws.field_nieuws_intro
+field_name: field_nieuws_intro
+entity_type: node
+bundle: nieuws
+label: 'Korte inleiding'
+description: 'Eén of twee zinnen die in het overzicht en op de homepage verschijnen.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

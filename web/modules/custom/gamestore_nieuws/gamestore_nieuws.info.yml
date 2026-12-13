@@ -1,0 +1,12 @@
+name: 'Game Store Nieuws'
+type: module
+description: 'Content type Nieuws met een nieuwsoverzicht op /nieuws en een blok met het laatste nieuws op de homepage.'
+package: 'Game Store'
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:image
+  - drupal:text
+  - drupal:taxonomy
+  - drupal:views
+  - drupal:path
