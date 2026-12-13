@@ -39,7 +39,6 @@ permissions:
   - 'view commerce_product_attribute'
   - 'view commerce_store'
   - 'view console commerce_product'
-  - 'view default commerce_product'
   - 'view game commerce_product'
   - 'view online commerce_store'
   - 'view own commerce_order'
