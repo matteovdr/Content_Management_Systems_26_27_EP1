@@ -1,0 +1,11 @@
+{{ attach_library('gamestore_pro/node') }}
+<article{{ attributes.addClass('node', 'node--type-nieuws', 'gs-nieuws') }}>
+  <a class="gs-nieuws__terug" href="{{ path('view.nieuws.page_1') }}">‹ {{ 'Alle nieuws'|t }}</a>
+  {{ title_prefix }}
+  <h1{{ title_attributes.addClass('gs-nieuws__titel') }}>{{ label }}</h1>
+  {{ title_suffix }}
+  <p class="gs-nieuws__datum">{{ node.createdtime|format_date('custom', 'd/m/Y') }}</p>
+  <div{{ content_attributes.addClass('node__content', 'gs-nieuws__inhoud') }}>
+    {{ content }}
+  </div>
+</article>

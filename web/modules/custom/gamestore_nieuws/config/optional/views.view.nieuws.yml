@@ -178,6 +178,16 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      defaults:
+        header: false
+      header:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<div class="gs-nieuws-kop"><h1>Nieuws</h1><p>Nieuwe releases, acties en praktische info van Game Store.</p></div>'
       display_extenders: {  }
       path: nieuws
     cache_metadata:
