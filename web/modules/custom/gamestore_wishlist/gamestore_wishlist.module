@@ -39,3 +39,14 @@ function gamestore_wishlist_commerce_product_view(array &$build, EntityInterface
     ],
   ];
 }
+
+function gamestore_wishlist_theme() {
+  return [
+    'gamestore_wishlist_page' => [
+      'variables' => [
+        'items' => [],
+        'products_url' => NULL,
+      ],
+    ],
+  ];
+}

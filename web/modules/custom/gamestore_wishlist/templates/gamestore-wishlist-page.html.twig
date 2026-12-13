@@ -1,0 +1,37 @@
+<section class="gs-wishlist">
+  <header class="gs-wishlist__header">
+    <h1 class="gs-wishlist__title">{{ 'Mijn wishlist'|t }}</h1>
+    {% if items %}
+      <p class="gs-wishlist__count">
+        {% trans %}1 product bewaard{% plural items|length %}{{ count }} producten bewaard{% endtrans %}
+      </p>
+    {% endif %}
+  </header>
+
+  {% if items %}
+    <ul class="gs-wishlist__grid">
+      {% for item in items %}
+        <li class="gs-wishlist__card">
+          <a class="gs-wishlist__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+            {% if item.image %}{{ item.image }}{% endif %}
+          </a>
+          <div class="gs-wishlist__body">
+            {% if item.category %}<span class="gs-wishlist__category">{{ item.category }}</span>{% endif %}
+            <h2 class="gs-wishlist__name"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+            {% if item.price %}<div class="gs-wishlist__price">{{ item.price }}</div>{% endif %}
+            <div class="gs-wishlist__added">{{ 'Toegevoegd op @date'|t({'@date': item.added}) }}</div>
+            <div class="gs-wishlist__actions">
+              <a class="button gs-wishlist__view" href="{{ item.url }}">{{ 'Bekijk product'|t }}</a>
+              <a class="gs-wishlist__remove" href="{{ item.remove_url }}" aria-label="{{ 'Verwijder @title van je wishlist'|t({'@title': item.title}) }}">{{ 'Verwijderen'|t }}</a>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="gs-wishlist__empty">
+      <p>{{ 'Je wishlist is nog leeg. Klik op een productpagina op "Voeg toe aan wishlist" om een product te bewaren.'|t }}</p>
+      <a class="button" href="{{ products_url }}">{{ 'Bekijk onze producten'|t }}</a>
+    </div>
+  {% endif %}
+</section>
