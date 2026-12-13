@@ -3,7 +3,7 @@ _core:
 langcode: en
 uuid: b25e9e8f-7f48-47fc-aae8-96899860e67c
 name: 'Game Store'
-mail: admin@example.com
+mail: info@mvdgamestore.be
 slogan: ''
 page:
   403: ''
