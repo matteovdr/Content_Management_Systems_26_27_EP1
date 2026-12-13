@@ -5,9 +5,12 @@
  *
  * Available variables:
  * - breadcrumb: Breadcrumb trail items.
+ *
+ * Een breadcrumb met enkel "Home" (bv. op About of Contact) zegt niets,
+ * die tonen we daarom niet.
  */
 #}
-{% if breadcrumb %}
+{% if breadcrumb|length > 1 %}
   <nav class="breadcrumb" aria-labelledby="system-breadcrumb">
     <h2 id="system-breadcrumb" class="visually-hidden">{{ 'Breadcrumb'|t }}</h2>
     <ol>
