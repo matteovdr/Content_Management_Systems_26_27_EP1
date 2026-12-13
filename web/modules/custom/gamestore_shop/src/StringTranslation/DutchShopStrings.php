@@ -132,6 +132,10 @@ class DutchShopStrings extends StaticTranslation {
         'Send message' => 'Bericht versturen',
         'Preview' => 'Voorbeeld',
         'Send yourself a copy' => 'Stuur jezelf een kopie',
+        'Page not found' => 'Pagina niet gevonden',
+        'The requested page could not be found.' => 'Deze pagina bestaat niet (meer). Ga terug naar de homepagina of bekijk onze producten.',
+        'Access denied' => 'Geen toegang',
+        'You are not authorized to access this page.' => 'Je hebt geen toegang tot deze pagina.',
 
         'The specified passwords do not match.' => 'De twee wachtwoorden zijn niet gelijk.',
         'The username %value is already taken.' => 'De gebruikersnaam %value is al in gebruik.',

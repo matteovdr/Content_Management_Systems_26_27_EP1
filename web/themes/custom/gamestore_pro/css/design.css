@@ -680,3 +680,15 @@ input[type="number"], input[type="password"], select, textarea {
 }
 .password-strength__meter { background: var(--gs-border); border-radius: 4px; overflow: hidden; }
 .password-strength__title, .password-confirm-message { color: var(--gs-muted); font-size: 0.85rem; }
+
+.gs-main a[href$="/contact/contactformulier"],
+main a[href$="/contact/contactformulier"] {
+  display: inline-block;
+  background: var(--gs-accent);
+  color: #111;
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--gs-radius);
+  text-decoration: none;
+}
+main a[href$="/contact/contactformulier"]:hover { background: var(--gs-accent-hover); color: #111; }
