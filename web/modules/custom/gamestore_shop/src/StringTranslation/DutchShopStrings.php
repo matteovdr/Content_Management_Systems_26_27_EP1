@@ -132,6 +132,8 @@ class DutchShopStrings extends StaticTranslation {
         'Send message' => 'Bericht versturen',
         'Preview' => 'Voorbeeld',
         'Send yourself a copy' => 'Stuur jezelf een kopie',
+        'Are you sure you want to log out?' => 'Ben je zeker dat je wil uitloggen?',
+        'Cancel' => 'Annuleren',
         'Page not found' => 'Pagina niet gevonden',
         'The requested page could not be found.' => 'Deze pagina bestaat niet (meer). Ga terug naar de homepagina of bekijk onze producten.',
         'Access denied' => 'Geen toegang',

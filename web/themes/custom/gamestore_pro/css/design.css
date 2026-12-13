@@ -692,3 +692,19 @@ main a[href$="/contact/contactformulier"] {
   text-decoration: none;
 }
 main a[href$="/contact/contactformulier"]:hover { background: var(--gs-accent-hover); color: #111; }
+
+.contact-form { max-width: 40rem; }
+.contact-form .form-type-textfield > label,
+.contact-form .form-type-email > label,
+.contact-form .form-type-textarea > label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+.contact-form .form-text,
+.contact-form .form-email,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.contact-form textarea { min-height: 12rem; }
