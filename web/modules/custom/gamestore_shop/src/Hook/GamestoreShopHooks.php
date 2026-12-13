@@ -44,15 +44,23 @@ class GamestoreShopHooks {
     }
   }
 
+  #[Hook('form_user_form_alter')]
   #[Hook('form_user_register_form_alter')]
-  public function userRegisterFormAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
-    if (\Drupal::currentUser()->hasPermission('administer users')) {
-      return;
-    }
-    foreach (['user_picture', 'contact'] as $key) {
+  public function accountFormAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
+    foreach (['user_picture', 'contact', 'timezone'] as $key) {
       if (isset($form[$key])) {
         $form[$key]['#access'] = FALSE;
       }
+    }
+    if ($form_id === 'user_form' && isset($form['actions']['submit'])) {
+      $form['actions']['submit']['#value'] = $this->t('Opslaan');
+    }
+  }
+
+  #[Hook('form_user_register_form_alter')]
+  public function userRegisterFormAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
+    if (\Drupal::currentUser()->isAuthenticated()) {
+      return;
     }
     $form['gs_login_link'] = [
       '#markup' => '<p class="gs-account-switch">' . $this->t('Heb je al een account? <a href=":url">Log hier in</a>.', [

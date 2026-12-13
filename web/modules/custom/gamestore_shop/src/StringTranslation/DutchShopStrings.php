@@ -92,6 +92,10 @@ class DutchShopStrings extends StaticTranslation {
         'Registration successful. You are now logged in.' => 'Welkom! Je account is aangemaakt en je bent nu ingelogd.',
         'Reset your password' => 'Wachtwoord vergeten',
 
+        'Current password' => 'Huidig wachtwoord',
+        'To change the current user password, enter the new password in both fields.' => 'Wil je je wachtwoord wijzigen? Typ dan het nieuwe wachtwoord in beide velden.',
+        'Required if you want to change the <em>Email address</em> or the <em>Password</em> field below. <a href=":request_new_url" title="Send password reset instructions via email.">Reset your password</a>.' => 'Nodig als je hieronder je <em>e-mailadres</em> of <em>wachtwoord</em> wilt wijzigen. <a href=":request_new_url">Wachtwoord vergeten?</a>',
+
         'Recommendations to make your password stronger:' => 'Tips voor een sterker wachtwoord:',
         'Make it at least 12 characters' => 'Gebruik minstens 12 tekens',
         'Add lowercase letters' => 'Voeg kleine letters toe',
