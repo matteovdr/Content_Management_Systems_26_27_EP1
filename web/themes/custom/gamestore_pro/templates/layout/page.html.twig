@@ -2,6 +2,10 @@
 /**
  * @file
  * Gamestore Pro: pagina-template met header, inhoud en footer.
+ *
+ * Op mobiel klapt het menu in achter een hamburgerknop en staan de
+ * filters (sidebar) boven de producten achter een knop "Filters".
+ * Het open/dicht klappen gebeurt in js/gamestore.js.
  */
 #}
 <div class="gs-page">
@@ -13,13 +17,20 @@
         <span class="gs-brand__name">Game Store</span>
       </a>
 
-      <nav class="gs-nav" aria-label="Main">
-        {{ page.primary_menu }}
-      </nav>
+      <button type="button" class="gs-menu-toggle" aria-expanded="false" aria-controls="gs-header-menu">
+        <span class="gs-menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ 'Menu'|t }}</span>
+      </button>
 
-      <div class="gs-account">
-        {{ page.secondary_menu }}
-        {{ page.header }}
+      <div class="gs-header__menu" id="gs-header-menu">
+        <nav class="gs-nav" aria-label="{{ 'Main'|t }}">
+          {{ page.primary_menu }}
+        </nav>
+
+        <div class="gs-account">
+          {{ page.secondary_menu }}
+          {{ page.header }}
+        </div>
       </div>
     </div>
   </header>
@@ -40,7 +51,12 @@
       </div>
       {% if page.sidebar_first %}
         <aside class="gs-sidebar">
-          {{ page.sidebar_first }}
+          <button type="button" class="gs-filter-toggle" aria-expanded="false" aria-controls="gs-sidebar-body">
+            {{ 'Filters'|t }}
+          </button>
+          <div class="gs-sidebar__body" id="gs-sidebar-body">
+            {{ page.sidebar_first }}
+          </div>
         </aside>
       {% endif %}
     </div>

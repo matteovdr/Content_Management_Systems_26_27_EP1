@@ -1,0 +1,11 @@
+services:
+  gamestore_shop.dutch_strings:
+    class: Drupal\gamestore_shop\StringTranslation\DutchShopStrings
+    tags:
+      - { name: string_translator, priority: 40 }
+
+  gamestore_shop.breadcrumb:
+    class: Drupal\gamestore_shop\Breadcrumb\ShopBreadcrumbBuilder
+    arguments: ['@entity_type.manager']
+    tags:
+      - { name: breadcrumb_builder, priority: 1010 }

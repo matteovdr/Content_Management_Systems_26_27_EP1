@@ -1,0 +1,8 @@
+name: 'Gamestore Shop'
+type: module
+description: 'Nederlandse winkelteksten (winkelmand, afrekenen) en een breadcrumb voor producten en categorieën.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:taxonomy
+  - commerce:commerce_product
