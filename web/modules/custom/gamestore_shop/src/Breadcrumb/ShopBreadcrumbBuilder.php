@@ -27,7 +27,7 @@ class ShopBreadcrumbBuilder implements BreadcrumbBuilderInterface {
     $cacheable_metadata?->addCacheContexts(['route']);
 
     return match ($route_match->getRouteName()) {
-      self::PRODUCTS_ROUTE => TRUE,
+      self::PRODUCTS_ROUTE, 'commerce_checkout.form' => TRUE,
       'entity.commerce_product.canonical' => $route_match->getParameter('commerce_product') instanceof ProductInterface,
       'entity.taxonomy_term.canonical' => $route_match->getParameter('taxonomy_term') instanceof TermInterface,
       default => FALSE,
@@ -37,6 +37,14 @@ class ShopBreadcrumbBuilder implements BreadcrumbBuilderInterface {
   public function build(RouteMatchInterface $route_match) {
     $breadcrumb = new Breadcrumb();
     $breadcrumb->addCacheContexts(['route']);
+
+    if ($route_match->getRouteName() === 'commerce_checkout.form') {
+      return $breadcrumb->setLinks([
+        Link::createFromRoute($this->t('Home'), '<front>'),
+        Link::createFromRoute($this->t('Winkelmand'), 'commerce_cart.page'),
+        Link::createFromRoute($this->t('Afrekenen'), '<none>'),
+      ]);
+    }
 
     $on_products_page = $route_match->getRouteName() === self::PRODUCTS_ROUTE;
     $links = [

@@ -3,7 +3,9 @@
   <div class="gs-product__top">
     <div class="gs-product__buy">
       <h1 class="gs-product__title">{{ product_entity.label }}</h1>
+      <div class="gs-product__price">{{ product.variation_price }}</div>
       {{ product.variations }}
+      {% if product.wishlist_link %}<div class="gs-product__wishlist">{{ product.wishlist_link }}</div>{% endif %}
     </div>
   </div>
   <div class="gs-product__details">

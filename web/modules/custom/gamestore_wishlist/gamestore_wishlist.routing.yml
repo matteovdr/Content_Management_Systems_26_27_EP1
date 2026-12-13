@@ -5,6 +5,7 @@ gamestore_wishlist.toggle:
     _title: 'Toggle wishlist item'
   requirements:
     _permission: 'use gamestore wishlist'
+    _csrf_token: 'TRUE'
     product_id: '\d+'
 
 gamestore_wishlist.list:

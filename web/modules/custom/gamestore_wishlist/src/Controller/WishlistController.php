@@ -38,7 +38,7 @@ class WishlistController extends ControllerBase {
       ->load($product_id);
 
     if (!$product) {
-      $this->messenger()->addError($this->t('That product does not exist.'));
+      $this->messenger()->addError($this->t('Dit product bestaat niet.'));
       return new RedirectResponse(Url::fromUserInput('/producten')->toString());
     }
 
@@ -53,7 +53,7 @@ class WishlistController extends ControllerBase {
       $this->database->delete('gamestore_wishlist')
         ->condition('id', $exists)
         ->execute();
-      $this->messenger()->addStatus($this->t('@title removed from your wishlist.', ['@title' => $product->label()]));
+      $this->messenger()->addStatus($this->t('@title staat niet meer op je wishlist.',['@title' => $product->label()]));
     }
     else {
       $this->database->insert('gamestore_wishlist')
@@ -63,10 +63,10 @@ class WishlistController extends ControllerBase {
           'created' => \Drupal::time()->getRequestTime(),
         ])
         ->execute();
-      $this->messenger()->addStatus($this->t('@title added to your wishlist.', ['@title' => $product->label()]));
+      $this->messenger()->addStatus($this->t('@title staat nu op je wishlist.',['@title' => $product->label()]));
     }
 
-    return new RedirectResponse(Url::fromUserInput('/producten')->toString());
+    return new RedirectResponse($product->toUrl()->toString());
   }
 
   /**
@@ -97,13 +97,13 @@ class WishlistController extends ControllerBase {
       $rows[] = [
         ['data' => $product->toLink()->toRenderable()],
         $date_formatter->format($item->created, 'short'),
-        ['data' => Link::fromTextAndUrl($this->t('Remove'), $remove_url)->toRenderable()],
+        ['data' => Link::fromTextAndUrl($this->t('Verwijderen'), $remove_url)->toRenderable()],
       ];
     }
 
     if (empty($rows)) {
       return [
-        '#markup' => '<p>' . $this->t('Your wishlist is empty. Browse our <a href=":url">products</a>.', [
+        '#markup' => '<p>' . $this->t('Je wishlist is nog leeg. Bekijk onze <a href=":url">producten</a>.', [
           ':url' => Url::fromUserInput('/producten')->toString(),
         ]) . '</p>',
         '#cache' => ['max-age' => 0],
@@ -112,7 +112,7 @@ class WishlistController extends ControllerBase {
 
     return [
       '#type' => 'table',
-      '#header' => [$this->t('Product'), $this->t('Added on'), $this->t('Actions')],
+      '#header' => [$this->t('Product'), $this->t('Toegevoegd op'), $this->t('Acties')],
       '#rows' => $rows,
       '#cache' => ['max-age' => 0],
     ];

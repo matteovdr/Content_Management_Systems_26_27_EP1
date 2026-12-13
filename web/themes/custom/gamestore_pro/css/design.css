@@ -446,8 +446,23 @@ input[type="number"], input[type="password"], select, textarea {
 
 .gs-product__price:empty { display: none; }
 
+.gs-product__wishlist { margin-top: 0.75rem; }
+.gs-product__wishlist .button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  color: var(--gs-accent);
+  border: 1px solid var(--gs-accent);
+}
+.gs-product__wishlist .button:hover { background: rgba(255, 138, 0, 0.12); color: var(--gs-accent); }
+.gs-product__wishlist .button--danger { color: var(--gs-muted); border-color: var(--gs-border); }
+
 .node--type-basic-page .field--name-body > .field__label,
 .node--type-basic-page .field--name-field-body > .field__label { display: none; }
+
+.checkout-review-edit-link { margin-left: 0.75rem; font-size: 0.85rem; font-weight: 400; }
+.checkout-review-edit-link a { color: var(--gs-accent); text-decoration: underline; }
 
 .messages a { color: inherit; font-weight: 700; text-decoration: underline; }
 
