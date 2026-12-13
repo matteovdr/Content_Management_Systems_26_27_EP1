@@ -7,7 +7,6 @@ dependencies:
     - commerce_order
     - help
     - navigation
-    - node
     - profile
     - system
 id: order_medewerker
@@ -18,7 +17,6 @@ permissions:
   - 'access administration pages'
   - 'access commerce administration pages'
   - 'access commerce_order overview'
-  - 'access content overview'
   - 'access help pages'
   - 'access navigation'
   - 'access profile overview'

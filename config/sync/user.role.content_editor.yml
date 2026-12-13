@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - block_content.type.basic
+    - core.entity_view_display.node.basic_page.default
     - node.type.basic_page
     - node.type.nieuws
     - taxonomy.vocabulary.tags
@@ -27,11 +28,13 @@ weight: 2
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access block library'
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
   - 'access help pages'
   - 'access navigation'
+  - 'configure editable basic_page node layout overrides'
   - 'create and edit custom blocks'
   - 'create basic block content'
   - 'create basic_page content'
