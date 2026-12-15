@@ -26,7 +26,6 @@ permissions:
   - 'access checkout'
   - 'access content'
   - 'access site-wide contact form'
-  - 'access user profiles'
   - 'cancel account'
   - 'create customer profile'
   - 'delete own customer profile'

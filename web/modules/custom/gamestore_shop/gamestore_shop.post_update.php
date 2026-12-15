@@ -28,3 +28,7 @@ function gamestore_shop_post_update_over_ons(&$sandbox) {
     $node->save();
   }
 }
+
+function gamestore_shop_post_update_profielen_afsluiten(&$sandbox) {
+  user_role_revoke_permissions('authenticated', ['access user profiles']);
+}
