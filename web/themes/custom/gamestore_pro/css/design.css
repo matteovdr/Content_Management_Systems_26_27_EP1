@@ -732,3 +732,10 @@ main a[href$="/contact/contactformulier"]:hover { background: var(--gs-accent-ho
 .gs-nieuws__inhoud img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 1.25rem; }
 .gs-nieuws__inhoud .field--name-field-nieuws-intro { font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; }
 .gs-nieuws__inhoud .field--name-field-nieuws-categorie { margin-top: 1.5rem; color: var(--gs-muted); }
+
+.view-commerce-user-orders table { width: 100%; border-collapse: collapse; }
+.view-commerce-user-orders th,
+.view-commerce-user-orders td { padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--gs-border); text-align: left; }
+.view-commerce-user-orders th { color: var(--gs-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.view-commerce-user-orders th a { color: inherit; text-decoration: none; }
+.gs-main td.is-active { background: none; }

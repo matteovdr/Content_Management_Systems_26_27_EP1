@@ -6,6 +6,66 @@ use Drupal\Core\StringTranslation\Translator\StaticTranslation;
 
 class DutchShopStrings extends StaticTranslation {
 
+  private const ACCOUNT_ROUTES = [
+    'entity.user.canonical',
+    'entity.user.edit_form',
+    'entity.user.cancel_form',
+    'view.commerce_user_orders.order_page',
+    'entity.commerce_order.user_view',
+    'commerce_checkout.form',
+  ];
+
+  private const ACCOUNT_ROUTE_PREFIXES = [
+    'commerce_order.address_book.',
+    'entity.commerce_payment_method.',
+  ];
+
+  private const ACCOUNT_STRINGS = [
+    'Edit' => 'Bewerken',
+    'Delete' => 'Verwijderen',
+    'Save' => 'Opslaan',
+    'Set as default' => 'Als standaard instellen',
+    'Operations' => 'Acties',
+    'There are no @label yet.' => 'Je hebt nog geen bewaarde betaalmethodes.',
+    'Cancel account' => 'Account verwijderen',
+    'Confirm' => 'Bevestigen',
+    'Are you sure you want to cancel your account?' => 'Ben je zeker dat je je account wil verwijderen?',
+    'Your account will be blocked and you will no longer be able to log in. All of your content will remain attributed to your username.' => 'Je account wordt geblokkeerd en je kan niet meer inloggen. Je bestellingen blijven bewaard.',
+    'Order number' => 'Bestelnummer',
+    'Contact email' => 'E-mailadres',
+    'Placed' => 'Geplaatst op',
+    'State' => 'Status',
+    'Draft' => 'Winkelmand',
+    'Completed' => 'Voltooid',
+    'Canceled' => 'Geannuleerd',
+    'Sort ascending' => 'Oplopend gesorteerd',
+    'Sort descending' => 'Aflopend gesorteerd',
+    'sort by @s' => 'sorteer op @s',
+  ];
+
+  public function getStringTranslation($langcode, $string, $context) {
+    if ($langcode === 'en' && $context === '' && isset(self::ACCOUNT_STRINGS[$string]) && $this->onAccountPage()) {
+      return self::ACCOUNT_STRINGS[$string];
+    }
+    return parent::getStringTranslation($langcode, $string, $context);
+  }
+
+  private function onAccountPage(): bool {
+    $route = \Drupal::routeMatch()->getRouteName();
+    if ($route === NULL) {
+      return FALSE;
+    }
+    if (in_array($route, self::ACCOUNT_ROUTES, TRUE)) {
+      return TRUE;
+    }
+    foreach (self::ACCOUNT_ROUTE_PREFIXES as $prefix) {
+      if (str_starts_with($route, $prefix)) {
+        return TRUE;
+      }
+    }
+    return FALSE;
+  }
+
   protected function getLanguage($langcode) {
     if ($langcode !== 'en') {
       return [];
@@ -68,6 +128,14 @@ class DutchShopStrings extends StaticTranslation {
         'Complete checkout' => 'Bestelling plaatsen',
         'Complete' => 'Voltooid',
         'Payment instructions' => 'Betaalinstructies',
+        'Select an address' => 'Kies een adres',
+        '+ Enter a new address' => '+ Nieuw adres invullen',
+        'Save to my address book.' => 'Bewaar dit adres in mijn adresboek.',
+        'Also update the address in my address book.' => 'Werk het adres ook bij in mijn adresboek.',
+        'Address book' => 'Adresboek',
+        'Add address' => 'Adres toevoegen',
+        'Payment methods' => 'Betaalmethodes',
+        'Add payment method' => 'Betaalmethode toevoegen',
 
         'Credit card' => 'Kredietkaart',
         'Card number' => 'Kaartnummer',

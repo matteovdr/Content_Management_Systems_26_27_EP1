@@ -8,10 +8,105 @@ use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Url;
+use Drupal\user\UserInterface;
+use Drupal\views\ViewExecutable;
 
 class GamestoreShopHooks {
 
   use StringTranslationTrait;
+
+  private const VIEW_LABELS = [
+    'Price' => 'Prijs',
+    'Quantity' => 'Aantal',
+    'Remove' => 'Verwijderen',
+    'Total' => 'Totaal',
+    'Order number' => 'Bestelnummer',
+    'Date' => 'Datum',
+    'State' => 'Status',
+    'Title' => 'Product',
+    'Unit price' => 'Prijs per stuk',
+    'Total price' => 'Totaal',
+  ];
+
+  #[Hook('views_pre_render')]
+  public function viewsPreRender(ViewExecutable $view): void {
+    $customer_views = ['commerce_cart_form', 'commerce_user_orders'];
+    $shared_views = ['commerce_order_item_table'];
+    if (!in_array($view->id(), $customer_views, TRUE)) {
+      if (!in_array($view->id(), $shared_views, TRUE) || \Drupal::service('router.admin_context')->isAdminRoute()) {
+        return;
+      }
+    }
+    if ($view->id() === 'commerce_user_orders') {
+      $view->setTitle($this->t('Mijn bestellingen'));
+    }
+    foreach ($view->field as $field) {
+      $label = $field->options['label'] ?? '';
+      if (isset(self::VIEW_LABELS[$label])) {
+        $field->options['label'] = self::VIEW_LABELS[$label];
+      }
+    }
+  }
+
+  private const STATE_LABELS = [
+    'Draft' => 'Winkelmand',
+    'Completed' => 'Voltooid',
+    'Canceled' => 'Geannuleerd',
+  ];
+
+  #[Hook('preprocess_field')]
+  public function preprocessField(array &$variables): void {
+    if (($variables['field_name'] ?? '') !== 'state' || ($variables['entity_type'] ?? '') !== 'commerce_order') {
+      return;
+    }
+    if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+      return;
+    }
+    foreach ($variables['items'] as &$item) {
+      $label = (string) ($item['content']['#markup'] ?? '');
+      if (isset(self::STATE_LABELS[$label])) {
+        $item['content']['#markup'] = $this->t(self::STATE_LABELS[$label]);
+      }
+    }
+  }
+
+  #[Hook('preprocess_views_view_field')]
+  public function preprocessViewsViewField(array &$variables): void {
+    if ($variables['view']->id() !== 'commerce_user_orders' || $variables['field']->field !== 'state') {
+      return;
+    }
+    $label = trim(strip_tags((string) $variables['output']));
+    if (isset(self::STATE_LABELS[$label])) {
+      $variables['output'] = $this->t(self::STATE_LABELS[$label]);
+    }
+  }
+
+  #[Hook('menu_local_tasks_alter')]
+  public function menuLocalTasksAlter(array &$data, string $route_name): void {
+    $titles = [
+      'entity.user.canonical' => $this->t('Overzicht'),
+      'entity.user.edit_form' => $this->t('Bewerken'),
+      'commerce_order.address_book.overview' => $this->t('Adresboek'),
+      'entity.commerce_payment_method.collection' => $this->t('Betaalmethodes'),
+      'view.commerce_user_orders.order_page' => $this->t('Bestellingen'),
+    ];
+    foreach ($data['tabs'] ?? [] as $level => $tabs) {
+      foreach ($tabs as $key => $tab) {
+        $url = $tab['#link']['url'] ?? NULL;
+        if ($url instanceof Url && $url->isRouted() && isset($titles[$url->getRouteName()])) {
+          $data['tabs'][$level][$key]['#link']['title'] = $titles[$url->getRouteName()];
+        }
+      }
+    }
+  }
+
+  #[Hook('user_view_alter')]
+  public function userViewAlter(array &$build, UserInterface $account): void {
+    if (isset($build['member_for'])) {
+      $build['member_for']['#title'] = $this->t('Klant sinds');
+      $build['member_for']['#markup'] = \Drupal::service('date.formatter')->format($account->getCreatedTime(), 'custom', 'd/m/Y');
+    }
+  }
 
   #[Hook('form_views_exposed_form_alter')]
   public function viewsExposedFormAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
@@ -45,7 +140,6 @@ class GamestoreShopHooks {
   }
 
   #[Hook('form_user_form_alter')]
-  #[Hook('form_user_register_form_alter')]
   public function accountFormAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
     if (isset($form['contact'])) {
       $form['contact']['#access'] = FALSE;

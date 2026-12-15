@@ -9,3 +9,8 @@ services:
     arguments: ['@entity_type.manager']
     tags:
       - { name: breadcrumb_builder, priority: 1010 }
+
+  gamestore_shop.route_subscriber:
+    class: Drupal\gamestore_shop\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }
