@@ -21,3 +21,6 @@ web/sites/default/files/php/
 *.sql.gz
 files.tar.gz
 scripts/covers/
+/*.sql
+/*.sql.gz
+/files.tar.gz
