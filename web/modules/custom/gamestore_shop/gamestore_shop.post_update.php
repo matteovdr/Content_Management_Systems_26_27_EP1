@@ -32,3 +32,66 @@ function gamestore_shop_post_update_over_ons(&$sandbox) {
 function gamestore_shop_post_update_profielen_afsluiten(&$sandbox) {
   user_role_revoke_permissions('authenticated', ['access user profiles']);
 }
+
+function gamestore_shop_post_update_bestelstatus(&$sandbox) {
+  $order_type = \Drupal::entityTypeManager()->getStorage('commerce_order_type')->load('default');
+  $order_type->setWorkflowId('order_fulfillment');
+  $order_type->save();
+}
+
+function gamestore_shop_post_update_winkelmandlink(&$sandbox) {
+  $block = \Drupal::entityTypeManager()->getStorage('block')->load('gamestore_pro_cart');
+  if ($block) {
+    $settings = $block->get('settings');
+    $settings['label'] = 'Winkelmand';
+    $settings['dropdown'] = FALSE;
+    $block->set('settings', $settings);
+    $block->save();
+  }
+}
+
+function gamestore_shop_post_update_laagste_prijs(&$sandbox) {
+  $index = \Drupal::entityTypeManager()->getStorage('search_api_index')->load('producten');
+  $fields = $index->get('field_settings');
+  $fields['number'] = [
+    'label' => 'Laagste prijs',
+    'property_path' => 'aggregated_field',
+    'type' => 'decimal',
+    'configuration' => [
+      'type' => 'min',
+      'fields' => ['entity:commerce_product/variations:entity:price:number'],
+    ],
+  ];
+  $index->set('field_settings', $fields);
+  $index->save();
+  $index->reindex();
+  $index->indexItems();
+}
+
+function gamestore_shop_post_update_mailadres(&$sandbox) {
+  $old = 'info@gamestore.be';
+  $new = 'info@mvdgamestore.be';
+  foreach (['block_content', 'node'] as $entity_type) {
+    $storage = \Drupal::entityTypeManager()->getStorage($entity_type);
+    foreach ($storage->loadMultiple() as $entity) {
+      $changed = FALSE;
+      foreach ($entity->getFields(FALSE) as $field) {
+        if (!in_array($field->getFieldDefinition()->getType(), ['text_long', 'text_with_summary'], TRUE)) {
+          continue;
+        }
+        foreach ($field as $item) {
+          if (str_contains((string) $item->value, $old)) {
+            $item->value = str_replace($old, $new, $item->value);
+            $changed = TRUE;
+          }
+        }
+      }
+      if ($changed) {
+        $entity->setNewRevision(TRUE);
+        $entity->setRevisionLogMessage('E-mailadres aangepast naar ' . $new);
+        $entity->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+        $entity->save();
+      }
+    }
+  }
+}

@@ -116,7 +116,7 @@ input[type="number"], input[type="password"], select, textarea {
 .gs-nav a.is-active,
 .gs-nav a[aria-current="page"] { color: var(--gs-accent); }
 .gs-account .cart--cart-block { font-size: 0.9rem; }
-.gs-account .cart-block--link__expand { display: none; }
+.gs-account .cart-block--link__expand { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
 .gs-account img { width: 22px; height: auto; display: inline; }
 
 /* ===== Blokttitels ===== */

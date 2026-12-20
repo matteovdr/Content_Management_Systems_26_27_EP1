@@ -50,6 +50,7 @@ class GamestoreShopHooks {
 
   private const STATE_LABELS = [
     'Draft' => 'Winkelmand',
+    'Fulfillment' => 'In behandeling',
     'Completed' => 'Voltooid',
     'Canceled' => 'Geannuleerd',
   ];

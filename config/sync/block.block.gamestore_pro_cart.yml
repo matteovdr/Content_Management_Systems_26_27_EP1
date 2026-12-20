@@ -14,9 +14,9 @@ provider: null
 plugin: commerce_cart
 settings:
   id: commerce_cart
-  label: Cart
+  label: Winkelmand
   label_display: visible
   provider: commerce_cart
-  dropdown: true
+  dropdown: false
   show_if_empty: true
 visibility: {  }

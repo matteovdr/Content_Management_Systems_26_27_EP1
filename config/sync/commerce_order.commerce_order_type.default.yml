@@ -8,7 +8,7 @@ id: default
 label: Default
 traits: {  }
 locked: false
-workflow: order_default
+workflow: order_fulfillment
 showOrderEditLinks: false
 numberPattern: order_default
 refresh_mode: customer

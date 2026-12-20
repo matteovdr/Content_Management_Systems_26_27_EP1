@@ -36,6 +36,7 @@ class DutchShopStrings extends StaticTranslation {
     'Placed' => 'Geplaatst op',
     'State' => 'Status',
     'Draft' => 'Winkelmand',
+    'Fulfillment' => 'In behandeling',
     'Completed' => 'Voltooid',
     'Canceled' => 'Geannuleerd',
     'Sort ascending' => 'Oplopend gesorteerd',

@@ -95,13 +95,13 @@ field_settings:
       config:
         - field.storage.commerce_product.field_uitgever
   number:
-    label: 'Variations » Product variation » Price » Number'
-    datasource_id: 'entity:commerce_product'
-    property_path: 'variations:entity:price:number'
+    label: 'Laagste prijs'
+    property_path: aggregated_field
     type: decimal
-    dependencies:
-      module:
-        - commerce_product
+    configuration:
+      type: min
+      fields:
+        - 'entity:commerce_product/variations:entity:price:number'
   status:
     label: Published
     datasource_id: 'entity:commerce_product'
