@@ -361,7 +361,18 @@ display:
       cache:
         type: search_api_none
         options: {  }
-      empty: {  }
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text_custom
+          empty: true
+          content: '<p>Geen producten gevonden. Probeer een andere zoekterm of andere filters.</p><p><a href="/producten" class="button">Toon alle producten</a></p>'
+          tokenize: false
       sorts:
         title:
           id: title

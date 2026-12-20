@@ -47,6 +47,9 @@
     <a id="main-content" tabindex="-1"></a>
     <div class="gs-container gs-main__inner">
       <div class="gs-content">
+        {% if is_front %}
+          <h1 class="visually-hidden">Game Store: games, consoles en accessoires</h1>
+        {% endif %}
         {{ page.content }}
       </div>
       {% if page.sidebar_first %}

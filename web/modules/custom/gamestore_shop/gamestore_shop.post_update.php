@@ -95,3 +95,21 @@ function gamestore_shop_post_update_mailadres(&$sandbox) {
     }
   }
 }
+
+function gamestore_shop_post_update_categorieen(&$sandbox) {
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $categories = [
+    'Portal 2' => 'Action',
+    'Stardew Valley' => 'RPG',
+  ];
+  foreach ($categories as $title => $name) {
+    $terms = $entity_type_manager->getStorage('taxonomy_term')->loadByProperties(['vid' => 'productcategorie', 'name' => $name]);
+    $term = reset($terms);
+    if (!$term) {
+      continue;
+    }
+    foreach ($entity_type_manager->getStorage('commerce_product')->loadByProperties(['title' => $title]) as $product) {
+      $product->set('field_productcategorie', $term->id())->save();
+    }
+  }
+}

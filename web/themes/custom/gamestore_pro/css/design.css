@@ -106,6 +106,7 @@ input[type="number"], input[type="password"], select, textarea {
 .gs-nav a.is-active { color: var(--gs-accent); }
 
 .gs-account { display: flex; align-items: center; gap: 1rem; }
+.gs-header .gs-account .menu a.is-active { color: var(--gs-accent); }
 .gs-account h2, .gs-nav h2 { display: none; }
 
 /* ===== Footer ===== */
@@ -652,7 +653,8 @@ input[type="number"], input[type="password"], select, textarea {
 .gs-wishlist__view { padding: 0.45rem 0.8rem; font-size: 0.9rem; }
 .gs-wishlist__remove { color: var(--gs-muted); font-size: 0.85rem; text-decoration: underline; }
 .gs-wishlist__remove:hover { color: #ff5c5c; }
-.gs-wishlist__empty {
+.gs-wishlist__empty,
+.view-empty {
   background: var(--gs-surface);
   border: 1px solid var(--gs-border);
   border-radius: 12px;
@@ -660,7 +662,10 @@ input[type="number"], input[type="password"], select, textarea {
   text-align: center;
   color: var(--gs-muted);
 }
-.gs-wishlist__empty .button { margin-top: 0.5rem; }
+.gs-wishlist__empty .button,
+.view-empty .button { margin-top: 0.5rem; }
+.view-empty a:not(.button) { color: var(--gs-accent); text-decoration: underline; }
+.gs-sidebar:not(:has(a, input)) { display: none; }
 
 .gs-account-switch { margin-top: 1.25rem; color: var(--gs-muted); }
 .gs-account-switch a { color: var(--gs-accent); text-decoration: underline; }

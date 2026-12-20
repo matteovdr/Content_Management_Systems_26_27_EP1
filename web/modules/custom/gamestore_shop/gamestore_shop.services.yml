@@ -1,4 +1,13 @@
+parameters:
+  gamestore_shop.domain: mvdgamestore.be
+
 services:
+  gamestore_shop.https_redirect:
+    class: Drupal\gamestore_shop\StackMiddleware\HttpsRedirect
+    arguments: ['%gamestore_shop.domain%']
+    tags:
+      - { name: http_middleware, priority: 250 }
+
   gamestore_shop.dutch_strings:
     class: Drupal\gamestore_shop\StringTranslation\DutchShopStrings
     tags:

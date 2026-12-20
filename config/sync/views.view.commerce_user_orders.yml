@@ -403,7 +403,7 @@ display:
           plugin_id: text
           empty: true
           content:
-            value: 'You have not placed any orders with us yet.'
+            value: '<p>Je hebt nog geen bestellingen. <a href="/producten">Bekijk onze producten</a></p>'
             format: basic_html
           tokenize: false
       sorts: {  }
